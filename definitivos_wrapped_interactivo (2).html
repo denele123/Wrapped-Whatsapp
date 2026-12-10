@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DEFINITIVOS Wrapped ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      --n: #17104f;
+      --n-dark: #0e0936;
+      --y: #ffe600;
+      --p: #ff4f9a;
+      --m: #43f0bd;
+      --w: #ffffff;
+      --font-display: 'Dela Gothic One', Impact, sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --shadow-sm: 4px 4px 0px #0e0936;
+      --shadow-md: 6px 6px 0px #0e0936;
+      --shadow-lg: 10px 10px 0px #0e0936;
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+      margin: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--n);
+      color: var(--w);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fuerza la misma fuente limpia en todos los controles y textos pequeños */
+    button, input, select, textarea, table, th, td, small, span, p, div, a, q, summary {
+      font-family: var(--font-body);
+    }
+
+    small {
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    /* Barra de progreso de lectura superior */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--y), var(--p), var(--m));
+      z-index: 1000;
+      transition: width 0.1s linear;
+    }
+
+    /* Canvas de confeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* Tooltip flotante personalizado para gráficas */
+    #chart-tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--n-dark);
+      color: var(--y);
+      border: 2.5px solid var(--y);
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.75);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      z-index: 950;
+      opacity: 0;
+      transform: translate(-50%, -115%) scale(0.9);
+      transition: opacity 0.15s ease, transform 0.15s var(--ease-bounce);
+      white-space: nowrap;
+    }
+    #chart-tooltip.visible {
+      opacity: 1;
+      transform: translate(-50%, -128%) scale(1);
+    }
+
+    /* Tipografía Display */
+    h1, h2, .big {
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 9.5vw, 5.2rem);
+      text-shadow: 5px 5px 0px var(--p);
+      transition: transform 0.4s var(--ease-bounce);
+      cursor: default;
+    }
+    h1:hover {
+      transform: scale(1.02) rotate(-1deg);
+    }
+    h2 {
+      font-size: clamp(1.65rem, 5vw, 2.35rem);
+      margin-bottom: 24px;
+      display: inline-block;
+      position: relative;
+    }
+    .big {
+      font-size: clamp(3rem, 14vw, 7rem);
+      display: inline-block;
+    }
+
+    /* Patrones dinámicos de fondo por color */
+    .y {
+      background-color: var(--y);
+      color: var(--n);
+      background-image: radial-gradient(rgba(23, 16, 79, 0.08) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .p {
+      background-color: var(--p);
+      color: var(--n);
+      background-image: linear-gradient(135deg, rgba(23, 16, 79, 0.06) 25%, transparent 25%),
+                        linear-gradient(225deg, rgba(23, 16, 79, 0.06) 25%, transparent 25%);
+      background-size: 28px 28px;
+    }
+    .m {
+      background-color: var(--m);
+      color: var(--n);
+      background-image: radial-gradient(circle at 10px 10px, rgba(23, 16, 79, 0.08) 2px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .n {
+      background-color: var(--n);
+      color: var(--w);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    /* Header dinámico con luces flotantes de fondo */
+    header {
+      padding: 54px max(20px, calc(50% - 410px)) 52px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.32;
+      pointer-events: none;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: var(--p);
+      top: -60px;
+      right: 5%;
+    }
+    .orb-2 {
+      width: 240px;
+      height: 240px;
+      background: var(--m);
+      bottom: -80px;
+      left: 8%;
+      animation-delay: -4s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(25px, -20px) scale(1.12); }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 2;
+    }
+    .badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid var(--m);
+      color: var(--m);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.03em;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0px var(--m);
+      position: relative;
+      z-index: 2;
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Botones Neo-Brutalismo perfectamente proporcionados */
+    .btn-action {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.2;
+      border: 2.5px solid var(--n);
+      border-radius: 99px;
+      padding: 10px 20px;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease, background-color 0.2s ease, color 0.2s ease;
+      box-shadow: 4px 4px 0px #000;
+      user-select: none;
+    }
+    .btn-action:hover {
+      transform: translate(-2px, -3px) scale(1.03);
+      box-shadow: 6px 6px 0px #000;
+    }
+    .btn-action:active {
+      transform: translate(2px, 2px) scale(0.98);
+      box-shadow: 1px 1px 0px #000;
+    }
+    .btn-stories {
+      background: var(--p);
+      color: var(--n);
+      border-color: var(--w);
+      box-shadow: 4px 4px 0px var(--w);
+    }
+    .btn-stories:hover {
+      background: #ff69aa;
+      box-shadow: 6px 6px 0px var(--w);
+    }
+    .btn-clear-filter {
+      background: var(--y);
+      color: var(--n);
+      border-color: var(--w);
+      box-shadow: 4px 4px 0px var(--w);
+      display: none;
+    }
+    .btn-clear-filter.active {
+      display: inline-flex;
+      animation: popIn 0.3s var(--ease-bounce);
+    }
+
+    /* Navegación pegajosa con indicador deslizante sin superposiciones */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(18, 12, 64, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(255, 230, 0, 0.25);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .nav-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 5px;
+      border-radius: 99px;
+      border: 2px solid rgba(255, 230, 0, 0.4);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-track::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-pill {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      height: calc(100% - 10px);
+      background: var(--y);
+      border-radius: 99px;
+      box-shadow: 0 2px 10px rgba(255, 230, 0, 0.35);
+      transition: transform 0.35s var(--ease-bounce), width 0.35s var(--ease-bounce);
+      z-index: 1;
+      pointer-events: none;
+    }
+    nav button {
+      position: relative;
+      z-index: 2;
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.2;
+      border: none;
+      background: transparent;
+      color: var(--y);
+      border-radius: 99px;
+      padding: 8px 18px;
+      min-height: 36px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.2s var(--ease-bounce);
+    }
+    nav button:hover {
+      transform: scale(1.06);
+      color: var(--w);
+    }
+    nav button[aria-pressed="true"],
+    nav button[aria-pressed="true"]:hover {
+      color: var(--n);
+    }
+
+    /* Secciones con corte dentado y transición suave */
+    main {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    main.switching {
+      opacity: 0.2;
+      transform: translateY(12px);
+    }
+    section {
+      padding: 60px max(20px, calc(50% - 410px)) 76px;
+      clip-path: polygon(0 0, 18% 16px, 38% 0, 62% 16px, 82% 0, 100% 16px, 100% 100%, 0 100%);
+      margin-top: -16px;
+      position: relative;
+    }
+
+    /* Animaciones Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s var(--ease-smooth), transform 0.6s var(--ease-smooth);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Filas interactivas con brillo y respuesta táctil */
+    .r {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      margin: 4px -14px;
+      border-bottom: 2px dashed currentColor;
+      border-radius: 14px;
+      transition: transform 0.22s var(--ease-bounce), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .r:hover {
+      transform: translateX(8px) scale(1.008);
+      background-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .n .r:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .r > div {
+      min-width: 0;
+      word-break: break-word;
+    }
+    .r b:last-child {
+      white-space: nowrap;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* Ranking interactivo con barras animadas */
+    .rank-item {
+      margin-bottom: 14px;
+      padding: 12px 16px;
+      border-radius: 18px;
+      border: 2.5px solid rgba(23, 16, 79, 0.15);
+      background: rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-bounce), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .rank-item:hover {
+      transform: translateY(-4px) scale(1.015);
+      background-color: rgba(255, 255, 255, 0.32);
+      border-color: var(--n);
+      box-shadow: var(--shadow-md);
+    }
+    .rank-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: rgba(23, 16, 79, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 2px solid var(--n);
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--n);
+      border-radius: 99px;
+      transition: width 1s var(--ease-smooth), background-color 0.25s ease;
+    }
+    .rank-item:hover .bar-fill {
+      background: var(--y);
+    }
+    .rank-medal {
+      display: inline-block;
+      min-width: 28px;
+      font-weight: 800;
+    }
+
+    /* Tarjetas 3D interactivas con reflejo dinámico (Spotlight) */
+    .g {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 16px;
+    }
+    .c {
+      --mx: 50%;
+      --my: 50%;
+      border: 3px solid currentColor;
+      border-radius: 20px;
+      padding: 18px 16px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s var(--ease-bounce), box-shadow 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .c::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 130px at var(--mx) var(--my), rgba(255, 255, 255, 0.22), transparent 80%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .c:hover::after {
+      opacity: 1;
+    }
+    .n .c {
+      border-color: var(--m);
+      box-shadow: 4px 4px 0px var(--m);
+    }
+    .n .c:nth-child(2n) {
+      border-color: var(--y);
+      box-shadow: 4px 4px 0px var(--y);
+    }
+    .n .c:nth-child(3n) {
+      border-color: var(--p);
+      box-shadow: 4px 4px 0px var(--p);
+    }
+    .c:hover {
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: 8px 8px 0px var(--y);
+      z-index: 3;
+    }
+    .c i {
+      display: inline-block;
+      font-size: 2.35rem;
+      font-style: normal;
+      margin-bottom: 8px;
+      transition: transform 0.3s var(--ease-bounce);
+    }
+    .c:hover i {
+      transform: scale(1.28) rotate(-8deg);
+    }
+    .c .award-title {
+      font-size: 0.85rem;
+      opacity: 0.88;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .c b {
+      display: block;
+      font-size: 1.08rem;
+      margin: 5px 0 3px;
+      font-weight: 800;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .c .award-stat {
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0.92;
+    }
+
+    /* Resaltado de usuario seleccionado */
+    body.has-user-filter [data-user] {
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-bounce), box-shadow 0.25s ease;
+    }
+    body.has-user-filter [data-user]:not(.user-match) {
+      opacity: 0.3;
+      filter: grayscale(0.55);
+    }
+    .user-match {
+      outline: 3px solid var(--y) !important;
+      background-color: rgba(255, 230, 0, 0.24) !important;
+      transform: scale(1.02);
+      box-shadow: 0 0 0 4px rgba(255, 230, 0, 0.25), 6px 6px 0px #000 !important;
+    }
+    .y .user-match {
+      outline-color: var(--n) !important;
+      background-color: rgba(255, 79, 154, 0.26) !important;
+    }
+    .user-pill-tag {
+      display: inline-block;
+      cursor: pointer;
+      border-bottom: 2px dotted currentColor;
+      font-weight: 700;
+      transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+    .user-pill-tag:hover {
+      transform: scale(1.05);
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Gráficas interactivas */
+    .chart-box {
+      background: rgba(23, 16, 79, 0.08);
+      border: 2.5px solid var(--n);
+      border-radius: 20px;
+      padding: 18px 16px 14px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease;
+    }
+    .chart-box:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chart-badge {
+      background: var(--n);
+      color: var(--y);
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .h {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 165px;
+      padding-top: 14px;
+    }
+    .h-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      cursor: pointer;
+      position: relative;
+    }
+    .h-bar {
+      width: 100%;
+      background: var(--n);
+      border-radius: 6px 6px 2px 2px;
+      transition: height 0.85s var(--ease-bounce), background-color 0.18s ease, transform 0.18s var(--ease-bounce);
+      min-height: 3px;
+    }
+    .h-col:hover .h-bar,
+    .h-col.active .h-bar {
+      background: var(--p);
+      transform: scaleX(1.2) scaleY(1.05);
+      box-shadow: 0 -4px 12px rgba(255, 79, 154, 0.5);
+    }
+    .h-col.peak .h-bar {
+      background: var(--p);
+    }
+    .l {
+      display: flex;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+    .l span {
+      flex: 1;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Citas y detalles sin superposiciones en botones */
+    q {
+      display: block;
+      font-size: 1.04rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 10px 0 14px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.22);
+      border-left: 5px solid var(--n);
+      border-radius: 0 14px 14px 0;
+      font-weight: 600;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    q:hover {
+      background: rgba(255, 255, 255, 0.32);
+    }
+    .n q, .m q {
+      border-left-color: var(--y);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    q a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    details {
+      background: rgba(23, 16, 79, 0.1);
+      border: 2.5px solid var(--n);
+      border-radius: 18px;
+      padding: 14px 16px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    details:hover {
+      background: rgba(23, 16, 79, 0.16);
+      box-shadow: var(--shadow-sm);
+    }
+    details summary {
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details summary b {
+      flex: 1;
+      min-width: 180px;
+      line-height: 1.35;
+    }
+    details summary::after {
+      content: "👇 Ver";
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: var(--n);
+      color: var(--y);
+      padding: 6px 14px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-bounce);
+    }
+    details summary:hover::after {
+      transform: scale(1.06);
+    }
+    details[open] summary::after {
+      content: "👆 Ocultar";
+    }
+
+    /* Tabla interactiva ordenable */
+    .t {
+      overflow-x: auto;
+      border: 2.5px solid var(--m);
+      border-radius: 18px;
+      box-shadow: 6px 6px 0px var(--m);
+      background: var(--n-dark);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      white-space: nowrap;
+      font-size: 0.94rem;
+    }
+    th {
+      background: #20166b;
+      color: var(--y);
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      position: relative;
+    }
+    th:hover {
+      background: var(--y);
+      color: var(--n);
+    }
+    th.sorted {
+      background: var(--p);
+      color: var(--n);
+    }
+    td, th {
+      padding: 12px 15px;
+      text-align: right;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    td:first-child, th:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 4;
+      background: #1b135c;
+      border-right: 2px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+    }
+    th:first-child:hover {
+      background: var(--y);
+      color: var(--n);
+    }
+    tbody tr {
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    tbody tr:hover td {
+      background-color: rgba(67, 240, 189, 0.18);
+    }
+
+    /* Botón flotante de fiesta/confeti */
+    #party-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--y);
+      color: var(--n);
+      border: 3px solid var(--n);
+      box-shadow: 4px 4px 0px var(--p);
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 90;
+      transition: transform 0.25s var(--ease-bounce), box-shadow 0.2s ease;
+    }
+    #party-btn:hover {
+      transform: scale(1.15) rotate(14deg);
+      box-shadow: 6px 6px 0px var(--p);
+    }
+    #party-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Navegación rápida lateral con etiqueta al pasar el ratón */
+    #quick-dots {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 55;
+    }
+    .q-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      border: 2px solid var(--n);
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-bounce), background-color 0.2s ease;
+      position: relative;
+    }
+    .q-dot::before {
+      content: attr(data-label);
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--n-dark);
+      color: var(--y);
+      border: 2px solid var(--y);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-bounce);
+      box-shadow: 3px 3px 0px #000;
+    }
+    .q-dot:hover::before {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+    .q-dot:hover, .q-dot.active {
+      transform: scale(1.45);
+      background: var(--y);
+    }
+    @media (max-width: 920px) {
+      #quick-dots { display: none; }
+    }
+
+    /* Modal Modo Stories */
+    #stories-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 6, 36, 0.94);
+      backdrop-filter: blur(12px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #stories-modal.open {
+      display: flex;
+      animation: fadeIn 0.25s ease;
+    }
+    .story-card {
+      width: 100%;
+      max-width: 420px;
+      height: min(740px, 90vh);
+      border-radius: 28px;
+      border: 4px solid var(--w);
+      box-shadow: 10px 10px 0px var(--p);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 22px 26px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .story-bars {
+      display: flex;
+      gap: 5px;
+      z-index: 5;
+    }
+    .story-bar-seg {
+      flex: 1;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .story-bar-seg span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: currentColor;
+      transition: width 0.1s linear;
+    }
+    .story-bar-seg.done span { width: 100%; }
+    .story-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      z-index: 5;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .story-close {
+      background: var(--n);
+      color: var(--y);
+      border: 2px solid var(--y);
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-bounce);
+    }
+    .story-close:hover {
+      transform: scale(1.06);
+    }
+    .story-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 4;
+      padding: 12px 0;
+      animation: popIn 0.35s var(--ease-bounce);
+    }
+    .story-tap-left, .story-tap-right {
+      position: absolute;
+      top: 68px;
+      bottom: 0;
+      width: 45%;
+      z-index: 3;
+      cursor: pointer;
+    }
+    .story-tap-left { left: 0; }
+    .story-tap-right { right: 0; }
+
+    /* Toast de notificación */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--n-dark);
+      color: var(--y);
+      border: 2.5px solid var(--y);
+      box-shadow: 4px 4px 0px var(--p);
+      padding: 10px 20px;
+      border-radius: 99px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      z-index: 800;
+      transition: transform 0.35s var(--ease-bounce);
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div id="chart-tooltip"></div>
+  <div id="toast"></div>
+
+  <header class="n">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="badge-group">✨ EDICIÓN INTERACTIVA · <span id="header-year-badge">2026</span></div>
+    <div class="header-top">
+      <h1>👻⚡<br>DEFINITIV⭐S<br>Wrapped</h1>
+    </div>
+    <div class="header-actions">
+      <button class="btn-action btn-stories" onclick="openStories()">▶️ Modo Stories</button>
+      <button id="clear-filter-btn" class="btn-action btn-clear-filter" onclick="toggleUserHighlight(null)">
+        ✕ Quitar filtro: <span id="filter-user-name"></span>
+      </button>
+    </div>
+  </header>
+
+  <nav id="nav" aria-label="Selector de año"></nav>
+  <div id="quick-dots" aria-hidden="true"></div>
+
+  <main id="app"></main>
+
+  <button id="party-btn" title="¡Lanzar confeti!" aria-label="Lanzar confeti" onclick="launchConfetti(90)">🎉</button>
+
+  <!-- Modal Modo Stories -->
+  <div id="stories-modal" role="dialog" aria-modal="true" aria-label="Resumen en formato Stories">
+    <div id="story-card" class="story-card y">
+      <div>
+        <div id="story-bars" class="story-bars"></div>
+        <div class="story-top-row">
+          <span id="story-tag">DEFINITIVOS WRAPPED</span>
+          <button class="story-close" onclick="closeStories()">✕ Cerrar</button>
+        </div>
+      </div>
+      <div id="story-body" class="story-body"></div>
+      <div style="text-align:center; font-size:0.82rem; font-weight:700; opacity:0.8; z-index:5;">
+        Toca izquierda / derecha para pasar · Espacio para pausar
+      </div>
+      <div class="story-tap-left" onclick="prevStory()"></div>
+      <div class="story-tap-right" onclick="nextStory()"></div>
+    </div>
+  </div>
+
+  <script>
+    // Datos exactos del grupo
+    const D = {"Y": {"2023": {"total": 6543, "dias": 187, "media": 26.9, "mediaA": 35.0, "rank": [["danii", 2337], ["Carlos Vázquez 🏃💨", 1663], ["Rodrigo Atl. (5€)", 1248], ["🦆", 567], ["Abraham Atl.", 230], ["Cristobal Atl.", 167], ["Sergio Atl.", 134], ["Fabio Atl.", 124], ["Álvaro", 73]], "aw": [["📸", "El fotógrafo", "Carlos Vázquez 🏃💨", "50 fotos"], ["🧩", "Rey del sticker", "danii", "37 stickers"], ["🎙️", "El podcaster", "danii", "65 audios"], ["🎬", "El director", "danii", "12 vídeos"], ["🌀", "Señor GIF", "Carlos Vázquez 🏃💨", "5 gifs"], ["🔗", "El repartidor de links", "Carlos Vázquez 🏃💨", "45 enlaces"], ["😂", "El que más se ríe", "danii", "109 risas"], ["🦉", "Búho de madrugada", "danii", "157 madrugada"], ["🚀", "Rompehielos", "danii", "102 arranques"], ["🗑️", "El que más borra", "danii", "19 borrados"], ["✏️", "El perfeccionista", "danii", "11 editados"], ["📊", "El encuestador", "danii", "11 encuestas"], ["📜", "El novelista", "Sergio Atl.", "30 letras por mensaje"], ["🤏", "El telegráfico", "Rodrigo Atl. (5€)", "14 letras por mensaje"]], "words": [["illo", 113, ["danii", 49]], ["kako", 65, ["danii", 44]], ["hora", 60, ["danii", 18]], ["casa", 54, ["Carlos Vázquez 🏃💨", 20]], ["mañana", 40, ["Carlos Vázquez 🏃💨", 11]], ["estaisdonde", 34, ["Carlos Vázquez 🏃💨", 34]], ["sale", 33, ["danii", 18]], ["chavales", 32, ["Carlos Vázquez 🏃💨", 16]], ["salir", 31, ["danii", 12]], ["quedar", 29, ["danii", 16]], ["fornite", 28, ["danii", 11]], ["padre", 27, ["🦆", 8]]], "rep": [["jajaja", 81], ["vale", 70], ["si", 64], ["jajajaja", 64], ["jajajaj", 50], ["no", 49], [".", 41], ["jajajajaj", 40], ["sí", 32], ["?", 27]], "link": [["https://www.instagram.com/reel/CrEI55nAZm7/?igshid=MDJmNzVkMjY=", 1]], "webs": [["tiktok.com", 71], ["instagram.com", 33], ["youtu.be", 6], ["open.spotify.com", 2], ["pnrtscr.com", 1], ["link.clashroyale.com", 1], ["youtube.com", 1], ["pbs.twimg.com", 1]], "emo": [["⚽", 136, ["Carlos Vázquez 🏃💨", 46]], ["🫶", 81, ["Abraham Atl.", 27]], ["🏀", 81, ["Abraham Atl.", 27]], ["🏼", 64, ["danii", 26]], ["✨", 45, ["Abraham Atl.", 15]], ["♀", 43, ["Carlos Vázquez 🏃💨", 15]], ["❤", 32, ["danii", 12]], ["🏻", 32, ["danii", 12]], ["🤸", 30, ["Abraham Atl.", 10]], ["🏽", 28, ["danii", 10]]], "pal": [["bro", 83, [["Carlos Vázquez 🏃💨", 30], ["danii", 21], ["Abraham Atl.", 10]]], ["illo / quillo", 124, [["danii", 52], ["Carlos Vázquez 🏃💨", 27], ["🦆", 12]]], ["ostia", 18, [["danii", 10], ["Rodrigo Atl. (5€)", 3], ["🦆", 2]]], ["xd", 1, [["Álvaro", 1]]], ["po", 15, [["danii", 6], ["Sergio Atl.", 3], ["🦆", 3]]], ["gg", 2, [["Rodrigo Atl. (5€)", 1], ["danii", 1]]], ["feria", 12, [["danii", 4], ["Rodrigo Atl. (5€)", 2], ["Cristobal Atl.", 2]]]], "hr": [378, 58, 5, 0, 0, 0, 0, 12, 5, 64, 164, 207, 201, 309, 359, 860, 490, 387, 381, 366, 472, 672, 518, 635], "wd": [1300, 752, 963, 734, 957, 1154, 683], "mo": [0, 0, 0, 0, 1003, 857, 602, 1756, 738, 481, 414, 692], "first": ["03/05/23 15:58", "Carlos Vázquez 🏃💨", "https://www.instagram.com/reel/CrEI55nAZm7/?igshid=MDJmNzVkMjY="], "last": ["31/12/23 17:20", "Abraham Atl.", "F"], "rec": ["21/08/23", 336], "long": ["13/08/23 20:07", "Carlos Vázquez 🏃💨", 1889, "Hola,puedes poner tu nombre y enviárselo a 10 personas distintas? Estamos intentando hacer el mensaje más largo de 2023.pon tu nombre abajo (cópialo) y énvialo a 10 personas, no seas el q rompa la cadena \n😔\n🖤⚽️ María ⚽️🖤\n🩵💯Rocío💯🩵\n😎💫Carmelo🇪🇦\n💙⚡Daniela⚡💙\n💘⚽Mónica💙🛼\n✨🫶🏼Flora🫶🏼✨\n💋🌹Mayte🌹💋\n🐶🍉Jara🍉🐶\n🫶🏻🐾✨ Olivia ✨🐾🫶🏻\n😊💜 Belén 🐾💩\n🥹🐱❤️ Brenda 🏳️‍🌈⭐👍🏻\n🇯🇵🤪Lola 🤪🇯🇵\nNico 🏐❤️🏀\n🎾🛴Juan🛴🎾\n⚽🎾🎥Ale🎥🎾⚽\n🐜Alberto🐜\n💛Carmen💍\n💞💍Roberto🏀\n🫠 Antonio David🏀🫥\nLuis Alberto🥵🏀\n🧐Alfredo❤️‍🔥🐱\n🏀💘 Miguel 💘🏀\n⚽🏀Beltrán🏀⚽\n⚽️🎾Bruno🎾⚽️\n✨Teresa ✨\n🏑✌🏽Carlotaa✌🏽🏑\nCelsaa✨🌶️🔝\n💙🤸 Claudia 🤸💙\n🏅🇪🇸Gael🇪🇸🏅\n🏆⚽️Lucas🏆⚽️\n⚽️⚽️Manu⚽️⚽️\n⚽️🇧🇷ángel 🇪🇸⚽"], "sil": [6.2, "07/12/23 15:56", "13/12/23 20:48"], "mono": [14, "danii", "31/08/23 00:59"], "racha": 28, "duo": [["danii → Carlos Vázquez 🏃💨", 366], ["Carlos Vázquez 🏃💨 → danii", 359], ["Rodrigo Atl. (5€) → danii", 327], ["danii → Rodrigo Atl. (5€)", 322], ["Rodrigo Atl. (5€) → Carlos Vázquez 🏃💨", 193]], "men": [["🦆", 6], ["Rodrigo Atl. (5€)", 5], ["danii", 3], ["Cristobal Atl.", 3], ["Carlos Vázquez 🏃💨", 3]], "cols": ["Mensajes", "Palabras", "Fotos", "Stickers", "Audios", "Vídeos", "GIFs", "Enlaces", "Risas", "Madrugada", "Arranques", "Borrados", "Editados"], "tab": [["danii", 2337, 7544, 19, 37, 65, 12, 0, 43, 109, 157, 102, 19, 11], ["Carlos Vázquez 🏃💨", 1663, 5867, 50, 13, 3, 8, 5, 45, 107, 69, 89, 16, 1], ["Rodrigo Atl. (5€)", 1248, 3691, 7, 28, 5, 0, 1, 10, 55, 117, 26, 13, 5], ["🦆", 567, 1941, 10, 7, 1, 0, 0, 7, 86, 49, 22, 7, 4], ["Abraham Atl.", 230, 1086, 6, 1, 0, 0, 0, 5, 35, 5, 14, 1, 0], ["Cristobal Atl.", 167, 784, 0, 4, 0, 0, 0, 0, 5, 35, 8, 0, 1], ["Sergio Atl.", 134, 824, 0, 0, 0, 0, 0, 2, 2, 1, 8, 0, 0], ["Fabio Atl.", 124, 378, 4, 1, 4, 4, 1, 5, 8, 8, 9, 12, 0], ["Álvaro", 73, 346, 3, 0, 0, 0, 0, 0, 9, 0, 4, 0, 1]]}, "2024": {"total": 16301, "dias": 278, "media": 44.7, "mediaA": 58.6, "rank": [["danii", 6396], ["Rodrigo Atl. (5€)", 4194], ["Carlos Vázquez 🏃💨", 3648], ["🦆", 918], ["Sergio Atl.", 402], ["Abraham Atl.", 280], ["Fabio Atl.", 254], ["Cristobal Atl.", 209]], "aw": [["📸", "El fotógrafo", "danii", "141 fotos"], ["🧩", "Rey del sticker", "Carlos Vázquez 🏃💨", "98 stickers"], ["🎙️", "El podcaster", "danii", "98 audios"], ["🎬", "El director", "danii", "31 vídeos"], ["🌀", "Señor GIF", "danii", "15 gifs"], ["🔗", "El repartidor de links", "Carlos Vázquez 🏃💨", "81 enlaces"], ["😂", "El que más se ríe", "danii", "168 risas"], ["🦉", "Búho de madrugada", "danii", "280 madrugada"], ["🚀", "Rompehielos", "danii", "156 arranques"], ["🗑️", "El que más borra", "Carlos Vázquez 🏃💨", "43 borrados"], ["✏️", "El perfeccionista", "danii", "42 editados"], ["📊", "El encuestador", "danii", "33 encuestas"], ["📜", "El novelista", "Sergio Atl.", "31 letras por mensaje"], ["🤏", "El telegráfico", "Rodrigo Atl. (5€)", "15 letras por mensaje"]], "words": [["kako", 573, ["danii", 317]], ["casa", 173, ["danii", 61]], ["hora", 110, ["danii", 25]], ["salir", 99, ["danii", 36]], ["mañana", 98, ["Rodrigo Atl. (5€)", 32]], ["illo", 86, ["danii", 42]], ["quedar", 86, ["danii", 21]], ["sale", 79, ["danii", 38]], ["chavales", 78, ["Carlos Vázquez 🏃💨", 37]], ["kebab", 77, ["danii", 37]], ["claro", 71, ["Carlos Vázquez 🏃💨", 36]], ["viene", 67, ["danii", 22]]], "rep": [["si", 331], ["f", 265], ["bro", 161], ["no", 154], ["jajaja", 119], ["jajajaja", 97], ["vale", 96], [".", 81], ["jajajaj", 79], ["kako", 71]], "link": [["https://vm.tiktok.com/ZGe2evfB3/", 1]], "webs": [["tiktok.com", 161], ["instagram.com", 58], ["app.suno.ai", 3], ["youtu.be", 3], ["docs.google.com", 2], ["garticphone.com", 1], ["maps.app.goo.gl", 1], ["fantasylaliga.onelink.me", 1]], "emo": [["🏽", 51, ["Rodrigo Atl. (5€)", 45]], ["😱", 50, ["Rodrigo Atl. (5€)", 32]], ["💀", 49, ["🦆", 30]], ["🥶", 47, ["Carlos Vázquez 🏃💨", 19]], ["🏿", 41, ["Rodrigo Atl. (5€)", 34]], ["👍", 35, ["Rodrigo Atl. (5€)", 25]], ["🏼", 30, ["danii", 26]], ["😞", 27, ["Rodrigo Atl. (5€)", 11]], ["👎", 24, ["Rodrigo Atl. (5€)", 21]], ["☠", 21, ["danii", 15]]], "pal": [["bro", 451, [["danii", 148], ["Rodrigo Atl. (5€)", 122], ["Carlos Vázquez 🏃💨", 105]]], ["illo / quillo", 90, [["danii", 42], ["Carlos Vázquez 🏃💨", 15], ["Rodrigo Atl. (5€)", 12]]], ["ostia", 43, [["danii", 25], ["Rodrigo Atl. (5€)", 9], ["Carlos Vázquez 🏃💨", 3]]], ["po", 27, [["danii", 22], ["Rodrigo Atl. (5€)", 3], ["🦆", 2]]], ["gg", 43, [["danii", 21], ["Rodrigo Atl. (5€)", 17], ["Cristobal Atl.", 2]]], ["feria", 11, [["danii", 4], ["Rodrigo Atl. (5€)", 2], ["Carlos Vázquez 🏃💨", 2]]]], "hr": [391, 111, 12, 31, 3, 2, 0, 92, 19, 77, 213, 394, 674, 429, 856, 1890, 1493, 1567, 1506, 1211, 1409, 1101, 1542, 1278], "wd": [1912, 2452, 2196, 1826, 2674, 3576, 1665], "mo": [189, 558, 473, 565, 489, 453, 1077, 1811, 1629, 2711, 3482, 2864], "first": ["02/01/24 15:28", "Rodrigo Atl. (5€)", "https://vm.tiktok.com/ZGe2evfB3/"], "last": ["31/12/24 23:54", "Rodrigo Atl. (5€)", "Jajaja"], "rec": ["26/10/24", 643], "long": ["28/09/24 14:15", "Carlos Vázquez 🏃💨", 931, "Hola Marina, te escribo esta carta porque ha pasado más de un año, y todavía no me he atrevido a decirte lo que siento por tí. \n\n\nEres una persona increíble, porque no importa el momento, siempre vas a estar con esa preciosa sonrisa, que junto a una hermosa mirada crean la maravillosa personalidad que tienes. \n\nCada vez que tengo que hablar de ti, parece que en realidad estoy describiendo a la persona más extraordinaria del mundo. \n\nY no importa las veces que me lo repita, pero para mi eres simplemente \"perfecta\".\n\nSabes bien que te llevó queriendo desde hace mucho tiempo, pero nunca me he atr"], "sil": [6.8, "14/07/24 20:46", "21/07/24 16:17"], "mono": [32, "Carlos Vázquez 🏃💨", "26/10/24 10:31"], "racha": 49, "duo": [["Rodrigo Atl. (5€) → danii", 1192], ["danii → Rodrigo Atl. (5€)", 1133], ["danii → Carlos Vázquez 🏃💨", 833], ["Carlos Vázquez 🏃💨 → danii", 809], ["Carlos Vázquez 🏃💨 → Rodrigo Atl. (5€)", 629]], "men": [["🦆", 29], ["Carlos Vázquez 🏃💨", 27], ["Abraham Atl.", 22], ["Sergio Atl.", 16], ["Fabio Atl.", 15]], "cols": ["Mensajes", "Palabras", "Fotos", "Stickers", "Audios", "Vídeos", "GIFs", "Enlaces", "Risas", "Madrugada", "Arranques", "Borrados", "Editados"], "tab": [["danii", 6396, 20220, 141, 74, 98, 31, 15, 78, 168, 280, 156, 30, 42], ["Rodrigo Atl. (5€)", 4194, 13341, 44, 69, 33, 4, 0, 52, 120, 160, 77, 9, 13], ["Carlos Vázquez 🏃💨", 3648, 12462, 107, 98, 17, 15, 7, 81, 113, 74, 129, 43, 11], ["🦆", 918, 3129, 19, 33, 3, 1, 0, 15, 53, 26, 25, 23, 13], ["Sergio Atl.", 402, 2482, 6, 5, 3, 0, 0, 5, 3, 4, 27, 0, 5], ["Abraham Atl.", 280, 1001, 5, 2, 0, 0, 0, 3, 33, 0, 4, 0, 2], ["Fabio Atl.", 254, 891, 12, 0, 4, 2, 0, 2, 13, 3, 13, 4, 0], ["Cristobal Atl.", 209, 834, 0, 1, 0, 0, 0, 0, 8, 3, 7, 0, 5]]}, "2025": {"total": 54313, "dias": 353, "media": 148.8, "mediaA": 153.9, "rank": [["danii", 23728], ["Rodrigo Atl. (5€)", 13372], ["Carlos Vázquez 🏃💨", 6084], ["davidfuente_", 5354], ["🦆", 2434], ["Abraham Atl.", 1586], ["Fabio Atl.", 649], ["Sergio Atl.", 567], ["Cristobal Atl.", 539]], "aw": [["📸", "El fotógrafo", "danii", "546 fotos"], ["🧩", "Rey del sticker", "danii", "284 stickers"], ["🎙️", "El podcaster", "danii", "390 audios"], ["🎬", "El director", "danii", "111 vídeos"], ["🌀", "Señor GIF", "danii", "94 gifs"], ["🔗", "El repartidor de links", "danii", "326 enlaces"], ["😂", "El que más se ríe", "danii", "619 risas"], ["🦉", "Búho de madrugada", "danii", "1820 madrugada"], ["🚀", "Rompehielos", "danii", "282 arranques"], ["🗑️", "El que más borra", "danii", "125 borrados"], ["✏️", "El perfeccionista", "danii", "194 editados"], ["📊", "El encuestador", "danii", "51 encuestas"], ["📜", "El novelista", "Sergio Atl.", "33 letras por mensaje"], ["🤏", "El telegráfico", "Rodrigo Atl. (5€)", "13 letras por mensaje"]], "words": [["kako", 844, ["danii", 504]], ["casa", 339, ["danii", 168]], ["mañana", 338, ["danii", 113]], ["chat", 308, ["danii", 150]], ["hora", 237, ["danii", 69]], ["salir", 236, ["danii", 87]], ["sale", 207, ["danii", 109]], ["espero", 193, ["danii", 86]], ["estaba", 180, ["danii", 76]], ["pepe", 179, ["danii", 86]], ["ostia", 177, ["danii", 88]], ["foto", 167, ["danii", 84]]], "rep": [["f", 997], ["si", 789], ["bro", 479], ["jajaja", 468], ["no", 453], ["jajajaja", 365], ["efe", 302], ["gg", 280], ["sí", 234], [".", 234]], "link": [["https://www.instagram.com/reel/DPMEjhHDAtT/?igsh=MXVkbWdrZzVtYzNwMQ==", 14]], "webs": [["tiktok.com", 293], ["instagram.com", 211], ["youtu.be", 21], ["youtube.com", 15], ["suno.com", 10], ["maps.google.com", 10], ["share.google", 8], ["open.spotify.com", 6]], "emo": [["🔥", 735, ["🦆", 485]], ["🏽", 297, ["Rodrigo Atl. (5€)", 205]], ["💀", 197, ["🦆", 86]], ["☠", 185, ["danii", 117]], ["😱", 117, ["Rodrigo Atl. (5€)", 57]], ["😞", 116, ["Rodrigo Atl. (5€)", 96]], ["🥶", 93, ["danii", 34]], ["😔", 93, ["Rodrigo Atl. (5€)", 40]], ["🏼", 85, ["danii", 63]], ["☝", 85, ["Rodrigo Atl. (5€)", 37]]], "pal": [["bro", 1526, [["danii", 562], ["Rodrigo Atl. (5€)", 376], ["Carlos Vázquez 🏃💨", 187]]], ["illo / quillo", 127, [["davidfuente_", 45], ["Carlos Vázquez 🏃💨", 31], ["danii", 20]]], ["ostia", 182, [["danii", 90], ["Rodrigo Atl. (5€)", 36], ["davidfuente_", 27]]], ["po", 50, [["danii", 43], ["Sergio Atl.", 2], ["davidfuente_", 2]]], ["gg", 309, [["danii", 125], ["Rodrigo Atl. (5€)", 114], ["davidfuente_", 54]]], ["feria", 8, [["danii", 4], ["Carlos Vázquez 🏃💨", 1], ["Abraham Atl.", 1]]]], "hr": [1786, 1434, 343, 42, 39, 2, 12, 568, 185, 346, 483, 898, 1521, 1717, 2397, 5392, 5310, 5001, 3089, 3577, 4178, 4393, 6440, 5160], "wd": [9391, 7799, 8122, 7770, 5982, 7582, 7667], "mo": [3711, 3081, 3797, 3288, 3668, 2943, 4433, 3287, 7643, 10091, 5117, 3254], "first": ["01/01/25 00:01", "Fabio Atl.", "Feliz a kako nuevo a todos"], "last": ["31/12/25 23:55", "Rodrigo Atl. (5€)", "Mis 12 uvas"], "rec": ["29/10/25", 983], "long": ["11/06/25 23:13", "🦆", 15799, "adabadboumboumpoopoopichypichypichypowpow-crash! sonaba un redoble de tambores de fondo ese redoble de tambores fue tan largo que olvidé de qué estaba hablando. se desplaza hacia arriba para ver sobre qué estaba escribiendo ¡Oh, sí! ¡Haré mi propio MANUAL DE POLLO EN LLAMAS! ¿Qué cosas me gustan? en lugar de llamas, podría ser arco iris, en lugar de pollo, podría ser oveja esponjosa y en lugar de manual, podría ser manual (no muy creativo, lo sé), ¡pero el nombre completo ahora es manual de ovejas esponjosas del arco iris! Para hacerles la vida más fácil, en lugar de sacar reglas aleatorias de"], "sil": [2.9, "20/04/25 17:50", "23/04/25 16:19"], "mono": [41, "danii", "11/03/25 22:31"], "racha": 157, "duo": [["danii → Rodrigo Atl. (5€)", 3985], ["Rodrigo Atl. (5€) → danii", 3951], ["danii → Carlos Vázquez 🏃💨", 1694], ["Carlos Vázquez 🏃💨 → danii", 1636], ["davidfuente_ → danii", 1618]], "men": [["Carlos Vázquez 🏃💨", 296], ["Rodrigo Atl. (5€)", 222], ["🦆", 166], ["davidfuente_", 132], ["danii", 120]], "cols": ["Mensajes", "Palabras", "Fotos", "Stickers", "Audios", "Vídeos", "GIFs", "Enlaces", "Risas", "Madrugada", "Arranques", "Borrados", "Editados"], "tab": [["danii", 23728, 76713, 546, 284, 390, 111, 94, 326, 619, 1820, 282, 125, 194], ["Rodrigo Atl. (5€)", 13372, 36255, 156, 253, 54, 32, 15, 140, 374, 829, 123, 17, 55], ["Carlos Vázquez 🏃💨", 6084, 21056, 60, 148, 9, 4, 28, 51, 219, 186, 95, 25, 25], ["davidfuente_", 5354, 17425, 15, 105, 38, 3, 0, 41, 155, 551, 48, 28, 47], ["🦆", 2434, 11114, 30, 109, 14, 8, 3, 58, 193, 123, 35, 30, 59], ["Abraham Atl.", 1586, 6286, 13, 13, 13, 3, 0, 9, 103, 45, 30, 2, 5], ["Fabio Atl.", 649, 2058, 15, 32, 8, 6, 0, 2, 34, 81, 12, 10, 8], ["Sergio Atl.", 567, 3625, 26, 1, 0, 0, 0, 2, 22, 10, 9, 1, 4], ["Cristobal Atl.", 539, 2372, 3, 5, 2, 0, 2, 4, 18, 1, 12, 3, 19]]}, "2026": {"total": 44490, "dias": 340, "media": 129.3, "mediaA": 130.9, "rank": [["danii", 21299], ["Rodrigo Atl. (5€)", 10056], ["davidfuente_", 5430], ["Carlos Vázquez 🏃💨", 2657], ["🦆", 2424], ["Abraham Atl.", 1404], ["Fabio Atl.", 485], ["Sergio Atl.", 457], ["Cristobal Atl.", 278]], "aw": [["📸", "El fotógrafo", "danii", "912 fotos"], ["🧩", "Rey del sticker", "Rodrigo Atl. (5€)", "728 stickers"], ["🎙️", "El podcaster", "danii", "147 audios"], ["🎬", "El director", "danii", "322 vídeos"], ["🌀", "Señor GIF", "danii", "51 gifs"], ["🔗", "El repartidor de links", "danii", "521 enlaces"], ["😂", "El que más se ríe", "danii", "665 risas"], ["🦉", "Búho de madrugada", "danii", "3173 madrugada"], ["🚀", "Rompehielos", "danii", "340 arranques"], ["🗑️", "El que más borra", "danii", "136 borrados"], ["✏️", "El perfeccionista", "danii", "136 editados"], ["📊", "El encuestador", "danii", "23 encuestas"], ["📜", "El novelista", "Sergio Atl.", "32 letras por mensaje"], ["🤏", "El telegráfico", "Rodrigo Atl. (5€)", "13 letras por mensaje"]], "words": [["mañana", 303, ["danii", 98]], ["casa", 275, ["danii", 130]], ["ostia", 249, ["danii", 143]], ["dario", 218, ["danii", 187]], ["hora", 185, ["danii", 58]], ["chavales", 182, ["Rodrigo Atl. (5€)", 44]], ["locura", 167, ["danii", 69]], ["dijo", 144, ["danii", 96]], ["verdad", 143, ["Rodrigo Atl. (5€)", 48]], ["estaba", 141, ["danii", 78]], ["sale", 140, ["danii", 92]], ["gosema", 134, ["danii", 61]]], "rep": [["si", 613], ["f", 560], ["jajaja", 513], ["jajajaja", 345], ["bro", 305], ["no", 298], ["efe", 202], ["gg", 200], ["?", 187], ["ostia", 178]], "link": [["https://www.twitch.tv/peereira7?sr=a", 2]], "webs": [["tiktok.com", 468], ["instagram.com", 241], ["youtu.be", 34], ["open.spotify.com", 26], ["youtube.com", 13], ["twitch.tv", 7], ["share.google", 6], ["makeitmeme.com", 6]], "emo": [["🔥", 112, ["danii", 39]], ["🏽", 104, ["Rodrigo Atl. (5€)", 63]], ["👍", 83, ["Rodrigo Atl. (5€)", 50]], ["💀", 78, ["Rodrigo Atl. (5€)", 34]], ["☠", 60, ["danii", 54]], ["😞", 50, ["Rodrigo Atl. (5€)", 42]], ["💪", 30, ["Rodrigo Atl. (5€)", 20]], ["✅", 28, ["danii", 13]], ["🏼", 20, ["🦆", 17]], ["🧐", 17, ["danii", 10]]], "pal": [["bro", 1191, [["danii", 522], ["Rodrigo Atl. (5€)", 225], ["davidfuente_", 155]]], ["illo / quillo", 62, [["Carlos Vázquez 🏃💨", 25], ["davidfuente_", 16], ["danii", 8]]], ["ostia", 256, [["danii", 146], ["davidfuente_", 51], ["Rodrigo Atl. (5€)", 35]]], ["zaza", 4, [["danii", 1], ["🦆", 1], ["Carlos Vázquez 🏃💨", 1]]], ["xd", 1, [["danii", 1]]], ["po", 49, [["danii", 41], ["Rodrigo Atl. (5€)", 5], ["Carlos Vázquez 🏃💨", 1]]], ["gg", 230, [["Rodrigo Atl. (5€)", 105], ["davidfuente_", 57], ["danii", 55]]], ["feria", 15, [["danii", 6], ["Rodrigo Atl. (5€)", 4], ["Carlos Vázquez 🏃💨", 2]]]], "hr": [2564, 2258, 913, 68, 8, 3, 11, 147, 162, 378, 816, 1169, 1798, 2011, 1948, 5502, 2894, 1793, 1600, 1517, 2540, 3849, 5886, 4655], "wd": [6806, 6563, 6199, 6641, 5808, 5271, 7202], "mo": [2450, 2202, 5616, 3684, 2440, 6761, 6499, 3886, 3643, 4222, 1666, 1421], "first": ["01/01/26 00:03", "danii", "bro"], "last": ["10/12/26 09:58", "danii", "si"], "rec": ["28/06/26", 1847], "long": ["12/03/26 16:54", "danii", 20350, "y que pasa con todod esto “Trotasierra Hornachuelos: La Escritura Revelada del Movimiento Eterno\n\nEscucha, oh caminante de veredas olvidadas, y permite que tus oídos sean los recipientes de una verdad que trasciende el mero entendimiento humano, pues lo que a continuación se desgrana no es simple narración, sino la propia liturgia de la existencia manifestada en zancada y aliento.\n\n## El Génesis del Andarín Sagrado\n\nEn aquel tiempo anterior al tiempo, cuando la noche aún no había aprendido a retirarse ante la aurora y las montañas respiraban con la profundidad de criaturas recién nacidas, el *"], "sil": [2.7, "28/02/26 18:45", "03/03/26 11:53"], "mono": [52, "danii", "15/10/26 02:27"], "racha": 186, "duo": [["Rodrigo Atl. (5€) → danii", 3352], ["danii → Rodrigo Atl. (5€)", 3239], ["danii → davidfuente_", 1696], ["davidfuente_ → danii", 1675], ["danii → Carlos Vázquez 🏃💨", 777]], "men": [["Meta AI", 182], ["Rodrigo Atl. (5€)", 92], ["davidfuente_", 77], ["Carlos Vázquez 🏃💨", 76], ["🦆", 57]], "cols": ["Mensajes", "Palabras", "Fotos", "Stickers", "Audios", "Vídeos", "GIFs", "Enlaces", "Risas", "Madrugada", "Arranques", "Borrados", "Editados"], "tab": [["danii", 21299, 83316, 912, 533, 147, 322, 51, 521, 665, 3173, 340, 136, 136], ["Rodrigo Atl. (5€)", 10056, 25634, 265, 728, 41, 32, 8, 102, 471, 1058, 88, 47, 22], ["davidfuente_", 5430, 16153, 165, 257, 5, 34, 1, 145, 192, 827, 88, 45, 74], ["Carlos Vázquez 🏃💨", 2657, 9946, 103, 219, 3, 3, 0, 11, 190, 342, 30, 12, 9], ["🦆", 2424, 6235, 103, 476, 13, 13, 0, 42, 187, 276, 31, 40, 28], ["Abraham Atl.", 1404, 4966, 88, 20, 4, 6, 0, 6, 79, 90, 29, 0, 1], ["Fabio Atl.", 485, 1086, 58, 22, 7, 21, 1, 9, 22, 22, 28, 10, 6], ["Sergio Atl.", 457, 2707, 20, 22, 2, 1, 0, 1, 18, 24, 10, 1, 1], ["Cristobal Atl.", 278, 1258, 6, 7, 0, 2, 0, 0, 17, 2, 10, 0, 4]]}, "Todo": {"total": 121647, "dias": 1158, "media": 92.3, "mediaA": 105.0, "rank": [["danii", 53760], ["Rodrigo Atl. (5€)", 28870], ["Carlos Vázquez 🏃💨", 14052], ["davidfuente_", 10784], ["🦆", 6343], ["Abraham Atl.", 3500], ["Sergio Atl.", 1560], ["Fabio Atl.", 1512], ["Cristobal Atl.", 1193], ["Álvaro", 73]], "aw": [["📸", "El fotógrafo", "danii", "1618 fotos"], ["🧩", "Rey del sticker", "Rodrigo Atl. (5€)", "1078 stickers"], ["🎙️", "El podcaster", "danii", "700 audios"], ["🎬", "El director", "danii", "476 vídeos"], ["🌀", "Señor GIF", "danii", "160 gifs"], ["🔗", "El repartidor de links", "danii", "968 enlaces"], ["😂", "El que más se ríe", "danii", "1561 risas"], ["🦉", "Búho de madrugada", "danii", "5430 madrugada"], ["🚀", "Rompehielos", "danii", "879 arranques"], ["🗑️", "El que más borra", "danii", "310 borrados"], ["✏️", "El perfeccionista", "danii", "383 editados"], ["📊", "El encuestador", "danii", "118 encuestas"], ["📜", "El novelista", "Sergio Atl.", "32 letras por mensaje"], ["🤏", "El telegráfico", "Rodrigo Atl. (5€)", "13 letras por mensaje"]], "words": [["kako", 1486, ["danii", 869]], ["casa", 841, ["danii", 371]], ["mañana", 779, ["danii", 245]], ["hora", 592, ["danii", 170]], ["ostia", 482, ["danii", 263]], ["salir", 478, ["danii", 192]], ["sale", 459, ["danii", 257]], ["chat", 415, ["danii", 200]], ["chavales", 399, ["Rodrigo Atl. (5€)", 100]], ["estaba", 383, ["danii", 185]], ["verdad", 378, ["Rodrigo Atl. (5€)", 126]], ["foto", 377, ["danii", 187]]], "rep": [["f", 1846], ["si", 1797], ["jajaja", 1181], ["bro", 966], ["no", 954], ["jajajaja", 871], ["vale", 539], ["gg", 517], ["jajajaj", 515], ["efe", 510]], "link": [["https://www.instagram.com/reel/DPMEjhHDAtT/?igsh=MXVkbWdrZzVtYzNwMQ==", 14]], "webs": [["tiktok.com", 993], ["instagram.com", 543], ["youtu.be", 64], ["open.spotify.com", 34], ["youtube.com", 30], ["share.google", 14], ["twitch.tv", 13], ["suno.com", 10]], "emo": [["🔥", 884, ["🦆", 497]], ["🏽", 480, ["Rodrigo Atl. (5€)", 315]], ["💀", 333, ["🦆", 145]], ["☠", 282, ["danii", 197]], ["👍", 203, ["Rodrigo Atl. (5€)", 130]], ["😞", 202, ["Rodrigo Atl. (5€)", 154]], ["🏼", 199, ["danii", 118]], ["😱", 180, ["Rodrigo Atl. (5€)", 102]], ["🥶", 176, ["danii", 53]], ["💪", 141, ["Rodrigo Atl. (5€)", 84]]], "pal": [["bro", 3251, [["danii", 1253], ["Rodrigo Atl. (5€)", 732], ["Carlos Vázquez 🏃💨", 406]]], ["illo / quillo", 403, [["danii", 122], ["Carlos Vázquez 🏃💨", 98], ["davidfuente_", 61]]], ["ostia", 499, [["danii", 271], ["Rodrigo Atl. (5€)", 83], ["davidfuente_", 78]]], ["zaza", 4, [["danii", 1], ["🦆", 1], ["Carlos Vázquez 🏃💨", 1]]], ["xd", 2, [["Álvaro", 1], ["danii", 1]]], ["po", 141, [["danii", 112], ["Rodrigo Atl. (5€)", 10], ["Sergio Atl.", 5]]], ["gg", 584, [["Rodrigo Atl. (5€)", 237], ["danii", 202], ["davidfuente_", 111]]], ["feria", 46, [["danii", 18], ["Rodrigo Atl. (5€)", 9], ["Carlos Vázquez 🏃💨", 6]]]], "hr": [5119, 3861, 1273, 141, 50, 7, 23, 819, 371, 865, 1676, 2668, 4194, 4466, 5560, 13644, 10187, 8748, 6576, 6671, 8599, 10015, 14386, 11728], "wd": [19409, 17566, 17480, 16971, 15421, 17583, 17217], "mo": [6350, 5841, 9886, 7537, 7600, 11014, 12611, 10740, 13653, 17505, 10679, 8231], "first": ["03/05/23 15:58", "Carlos Vázquez 🏃💨", "https://www.instagram.com/reel/CrEI55nAZm7/?igshid=MDJmNzVkMjY="], "last": ["10/12/26 09:58", "danii", "si"], "rec": ["28/06/26", 1847], "long": ["12/03/26 16:54", "danii", 20350, "y que pasa con todod esto “Trotasierra Hornachuelos: La Escritura Revelada del Movimiento Eterno\n\nEscucha, oh caminante de veredas olvidadas, y permite que tus oídos sean los recipientes de una verdad que trasciende el mero entendimiento humano, pues lo que a continuación se desgrana no es simple narración, sino la propia liturgia de la existencia manifestada en zancada y aliento.\n\n## El Génesis del Andarín Sagrado\n\nEn aquel tiempo anterior al tiempo, cuando la noche aún no había aprendido a retirarse ante la aurora y las montañas respiraban con la profundidad de criaturas recién nacidas, el *"], "sil": [2.7, "28/02/26 18:45", "03/03/26 11:53"], "mono": [52, "danii", "15/10/26 02:27"], "racha": 186, "duo": [["Rodrigo Atl. (5€) → danii", 8822], ["danii → Rodrigo Atl. (5€)", 8679], ["danii → Carlos Vázquez 🏃💨", 3670], ["Carlos Vázquez 🏃💨 → danii", 3544], ["davidfuente_ → danii", 3293]], "men": [["Carlos Vázquez 🏃💨", 402], ["Rodrigo Atl. (5€)", 333], ["🦆", 258], ["davidfuente_", 209], ["Meta AI", 182]], "cols": ["Mensajes", "Palabras", "Fotos", "Stickers", "Audios", "Vídeos", "GIFs", "Enlaces", "Risas", "Madrugada", "Arranques", "Borrados", "Editados"], "tab": [["danii", 53760, 187793, 1618, 928, 700, 476, 160, 968, 1561, 5430, 879, 310, 383], ["Rodrigo Atl. (5€)", 28870, 78921, 472, 1078, 133, 68, 24, 304, 1020, 2164, 314, 86, 95], ["Carlos Vázquez 🏃💨", 14052, 49331, 320, 478, 32, 30, 40, 188, 629, 671, 343, 96, 46], ["davidfuente_", 10784, 33578, 180, 362, 43, 37, 1, 186, 347, 1378, 136, 73, 121], ["🦆", 6343, 22419, 162, 625, 31, 22, 3, 122, 519, 474, 113, 100, 104], ["Abraham Atl.", 3500, 13339, 112, 36, 17, 9, 0, 23, 250, 140, 77, 3, 8], ["Sergio Atl.", 1560, 9638, 52, 28, 5, 1, 0, 10, 45, 39, 54, 2, 10], ["Fabio Atl.", 1512, 4413, 89, 55, 23, 33, 2, 18, 77, 114, 61, 36, 14], ["Cristobal Atl.", 1193, 5248, 9, 17, 2, 2, 2, 4, 48, 41, 37, 3, 29], ["Álvaro", 73, 346, 3, 0, 0, 0, 0, 0, 9, 0, 4, 0, 1]]}}, "yo": "danii", "first": ["03/05/2023 a las 15:58", "Carlos Vázquez 🏃💨", "https://www.instagram.com/reel/CrEI55nAZm7/?igshid=MDJmNzVkMjY="], "calls": 70};
+
+    // Utilidades de formato y seguridad
+    const $ = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+    const n = x => Number(x).toLocaleString('es-ES');
+    const who = a => $(a) + (a === D.yo ? ' <span style="opacity:.75;font-weight:600">(yo)</span>' : '');
+    const userSpan = a => `<span class="user-pill-tag" onclick="event.stopPropagation(); toggleUserHighlight('${$(a).replace(/'/g, "\'")}')" title="Haz clic para resaltar a ${$(a)}">${who(a)}</span>`;
+
+    // Estado global de la aplicación
+    let currentYear = Object.keys(D.Y).at(-2); // 2026 por defecto
+    let highlightedUser = null;
+    let sortColIdx = 0;
+    let sortAsc = false;
+
+    // Mostrar notificación flotante (Toast)
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Resaltado interactivo de participante en toda la web
+    function toggleUserHighlight(user) {
+      if (!user || highlightedUser === user) {
+        highlightedUser = null;
+        document.body.classList.remove('has-user-filter');
+        document.getElementById('clear-filter-btn').classList.remove('active');
+        document.querySelectorAll('.user-match').forEach(el => el.classList.remove('user-match'));
+        if (user) showToast('Filtro eliminado');
+        return;
+      }
+      highlightedUser = user;
+      document.body.classList.add('has-user-filter');
+      document.getElementById('filter-user-name').textContent = user;
+      document.getElementById('clear-filter-btn').classList.add('active');
+      applyUserHighlight();
+      showToast(`✨ Resaltando a ${user}`);
+    }
+
+    function applyUserHighlight() {
+      document.querySelectorAll('.user-match').forEach(el => el.classList.remove('user-match'));
+      if (!highlightedUser) return;
+      document.querySelectorAll('[data-user]').forEach(el => {
+        const users = el.getAttribute('data-user').split('|');
+        if (users.includes(highlightedUser)) {
+          el.classList.add('user-match');
+        }
+      });
+    }
+
+    // Generadores de componentes HTML
+    const rows = l => l.map(([a, b, u]) => `
+      <div class="r" ${u ? `data-user="${$(u)}"` : ''}>
+        <div>${a}</div>
+        <b>${b}</b>
+      </div>
+    `).join('');
+
+    const sec = (id, c, title, html) => `
+      <section id="${id}" class="${c}" data-sec-title="${$(title)}">
+        <div class="reveal">
+          <h2>${title}</h2>
+          ${html}
+        </div>
+      </section>
+    `;
+
+    // Gráficas interactivas con tooltip personalizado
+    const hist = (v, l, unit, labelPrefix = '') => {
+      const maxVal = Math.max(...v, 1);
+      const peakIdx = v.indexOf(maxVal);
+      return `
+        <div class="h">
+          ${v.map((x, i) => {
+            const pct = (100 * x) / maxVal;
+            const tipText = `${labelPrefix}${l[i]}: ${n(x)} ${unit}`;
+            return `
+              <div class="h-col ${i === peakIdx ? 'peak' : ''}"
+                   data-tip="${$(tipText)}"
+                   onmouseenter="showChartTip(event, this)"
+                   onmousemove="moveChartTip(event)"
+                   onmouseleave="hideChartTip()"
+                   ontouchstart="showChartTip(event, this)">
+                <div class="h-bar" data-target-h="${pct}%" style="height: 0%"></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="l">${l.map(x => `<span>${x}</span>`).join('')}</div>
+      `;
+    };
+
+    const quote = (t, m) => `
+      <div class="reveal" data-user="${$(m[1])}" style="margin-bottom: 18px;">
+        <b>${t}</b>
+        <q>${$(m[2])}</q>
+        <div class="r">
+          <span>${userSpan(m[1])}</span>
+          <span>${m[0]}</span>
+        </div>
+      </div>
+    `;
+
+    // Renderizado de la tabla ordenable
+    function renderTableHTML(d) {
+      const sortedRows = [...d.tab].sort((a, b) => {
+        if (sortColIdx === -1) {
+          return sortAsc ? a[0].localeCompare(b[0]) : b[0].localeCompare(a[0]);
+        }
+        const valA = a[sortColIdx + 1];
+        const valB = b[sortColIdx + 1];
+        return sortAsc ? valA - valB : valB - valA;
+      });
+
+      const arrow = (idx) => {
+        if (sortColIdx !== idx) return ' ↕';
+        return sortAsc ? ' ▲' : ' ▼';
+      };
+
+      return `
+        <p style="margin-bottom:12px; font-size:.9rem; opacity:.88;">
+          💡 Haz clic en cualquier columna para ordenar o en un miembro para resaltarlo.
+        </p>
+        <div class="t">
+          <table>
+            <thead>
+              <tr>
+                <th class="${sortColIdx === -1 ? 'sorted' : ''}" onclick="sortTable(-1)">Quién${arrow(-1)}</th>
+                ${d.cols.map((c, idx) => `
+                  <th class="${sortColIdx === idx ? 'sorted' : ''}" onclick="sortTable(${idx})">${c}${arrow(idx)}</th>
+                `).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${sortedRows.map(r => `
+                <tr data-user="${$(r[0])}" onclick="toggleUserHighlight('${$(r[0]).replace(/'/g, "\'")}')">
+                  ${r.map((v, i) => `<td>${i ? n(v) : who(v)}</td>`).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function sortTable(colIdx) {
+      if (sortColIdx === colIdx) {
+        sortAsc = !sortAsc;
+      } else {
+        sortColIdx = colIdx;
+        sortAsc = colIdx === -1;
+      }
+      const container = document.getElementById('stats-table-container');
+      if (container) {
+        container.innerHTML = renderTableHTML(D.Y[currentYear]);
+        applyUserHighlight();
+      }
+    }
+
+    // Actualizar indicador deslizante del menú de años con precisión
+    function updateNavPill() {
+      const activeBtn = document.querySelector('#nav button[aria-pressed="true"]');
+      const pill = document.getElementById('nav-pill');
+      if (activeBtn && pill) {
+        pill.style.width = activeBtn.offsetWidth + 'px';
+        pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      }
+    }
+
+    // Renderizar navegación
+    function renderNav(y) {
+      const nav = document.getElementById('nav');
+      nav.innerHTML = `
+        <div class="nav-track" id="nav-track">
+          <div id="nav-pill" class="nav-pill"></div>
+          ${Object.keys(D.Y).map(k => `
+            <button aria-pressed="${k === y}" onclick="switchYear('${k}')">${k}</button>
+          `).join('')}
+        </div>
+      `;
+      requestAnimationFrame(updateNavPill);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(updateNavPill);
+      }
+    }
+
+    // Cambio de año con animación suave
+    function switchYear(y) {
+      if (y === currentYear) return;
+      const app = document.getElementById('app');
+      app.classList.add('switching');
+      setTimeout(() => {
+        show(y);
+        app.classList.remove('switching');
+        launchConfetti(45);
+      }, 180);
+    }
+
+    // Render principal de cada año
+    function show(y) {
+      currentYear = y;
+      document.getElementById('header-year-badge').textContent = y === 'Todo' ? 'HISTÓRICO COMPLETO' : `AÑO ${y}`;
+      renderNav(y);
+
+      const d = D.Y[y];
+      const H = [...Array(24).keys()];
+      const dias = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+      const mes = 'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ');
+      const mesShort = 'E F M A M J J A S O N D'.split(' ');
+      const pk = (v, l) => l[v.indexOf(Math.max(...v))];
+      const maxRank = d.rank[0][1];
+      const least = d.rank[d.rank.length - 1];
+      const medals = ['🥇', '🥈', '🥉'];
+
+      const app = document.getElementById('app');
+      app.innerHTML =
+        // 1. Resumen total
+        sec('sec-total', 'y', y === 'Todo' ? 'Toda la historia' : 'Vuestro ' + y, `
+          <div class="big counter" data-target="${d.total}">0</div>
+          <p style="font-size:1.25rem; font-weight:800; margin-bottom:18px;">mensajes enviados en el grupo</p>
+          ${rows([
+            ['📅 Días con actividad', n(d.dias) + ' días'],
+            ['📊 Media por día natural', d.media + ' msgs/día'],
+            ['🔥 Media por día activo', d.mediaA + ' msgs/día'],
+            ['⚡ Racha máxima de días seguidos', d.racha + ' días']
+          ])}
+        `) +
+
+        // 2. Ranking de participantes
+        sec('sec-rank', 'p', 'Quién da más la chapa', `
+          <p style="margin-bottom:16px; font-weight:700;">Toca a cualquier integrante para iluminar sus logros en todo el Wrapped 👇</p>
+          ${d.rank.map(([a, v], i) => {
+            const pct = (100 * v / maxRank).toFixed(1);
+            const share = (100 * v / d.total).toFixed(1);
+            const medal = medals[i] || `#${i + 1}`;
+            return `
+              <div class="rank-item reveal" data-user="${$(a)}" onclick="toggleUserHighlight('${$(a).replace(/'/g, "\'")}')">
+                <div class="rank-header">
+                  <b><span class="rank-medal">${medal}</span> ${who(a)}</b>
+                  <b>${n(v)} · ${share}%</b>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" data-target-w="${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `) +
+
+        // 3. Premios con tarjetas 3D
+        sec('sec-awards', 'n', 'Los premios', `
+          <div class="g">
+            ${d.aw.map(a => `
+              <div class="c tilt-card reveal" data-user="${$(a[2])}" onclick="toggleUserHighlight('${$(a[2]).replace(/'/g, "\'")}')">
+                <i>${a[0]}</i>
+                <div class="award-title">${a[1]}</div>
+                <b>${who(a[2])}</b>
+                <div class="award-stat">${a[3]}</div>
+              </div>
+            `).join('')}
+            <div class="c tilt-card reveal" data-user="${$(least[0])}" onclick="toggleUserHighlight('${$(least[0]).replace(/'/g, "\'")}')">
+              <i>🫥</i>
+              <div class="award-title">El que nunca escribe</div>
+              <b>${who(least[0])}</b>
+              <div class="award-stat">${n(least[1])} mensajes</div>
+            </div>
+          </div>
+        `) +
+
+        // 4. Palabras más usadas
+        sec('sec-words', 'm', 'La palabra estrella', d.words.length ? `
+          <div class="big" style="font-size:clamp(2.6rem,13vw,6.2rem); margin-bottom:16px; text-shadow:4px 4px 0px #fff;">
+            “${$(d.words[0][0])}”
+          </div>
+          ${rows(d.words.map(w => [
+            `<b>${$(w[0])}</b> <small>(sobre todo ${userSpan(w[2][0])}, ${n(w[2][1])})</small>`,
+            n(w[1]),
+            w[2][0]
+          ]))}
+        ` : '') +
+
+        // 5. Coletillas
+        sec('sec-pal', 'y', 'Coletillas míticas', rows(
+          [...d.pal].sort((a, b) => b[1] - a[1]).map(p => [
+            `<b>${p[0]}</b><br><small>${p[2].map(x => `${userSpan(x[0])} (${n(x[1])})`).join(' · ')}</small>`,
+            n(p[1]),
+            p[2].map(x => x[0]).join('|')
+          ])
+        )) +
+
+        // 6. Mensajes repetidos
+        sec('sec-rep', 'p', 'Mensajes en bucle', rows(
+          d.rep.map(r => [`<span style="font-weight:700">${$(r[0].slice(0, 80))}</span>`, '×' + n(r[1])])
+        )) +
+
+        // 7. Emojis favoritos con Tilt 3D
+        sec('sec-emo', 'n', 'Emojis favoritos', `
+          <div class="g">
+            ${d.emo.map(e => `
+              <div class="c tilt-card reveal" data-user="${$(e[2][0])}" onclick="toggleUserHighlight('${$(e[2][0]).replace(/'/g, "\'")}')">
+                <i>${e[0]}</i>
+                <b>×${n(e[1])}</b>
+                <div class="award-stat">${who(e[2][0])} (${n(e[2][1])})</div>
+              </div>
+            `).join('')}
+          </div>
+        `) +
+
+        // 8. Enlaces y webs
+        sec('sec-links', 'm', 'Enlaces y dominios', (d.link[0] ? `
+          <p style="font-weight:700;">🔗 El enlace más compartido (×${d.link[0][1]})</p>
+          <q><a href="${$(d.link[0][0])}" target="_blank" rel="noopener" style="font-weight:800;">${$(d.link[0][0])}</a></q>
+        ` : '') + rows(d.webs.map(w => [`<b>${$(w[0])}</b>`, n(w[1])]))) +
+
+        // 9. Horarios y gráficas interactivas
+        sec('sec-time', 'y', 'Cuándo echáis humo', `
+          <div class="chart-box reveal">
+            <div class="chart-header">
+              <b>⏰ Actividad por horas</b>
+              <span class="chart-badge">Hora punta: ${pk(d.hr, H)}:00h</span>
+            </div>
+            ${hist(d.hr, H, 'mensajes', 'A las ')}
+          </div>
+
+          <div class="chart-box reveal">
+            <div class="chart-header">
+              <b>📅 Días de la semana</b>
+              <span class="chart-badge">Día fuerte: ${pk(d.wd, dias)}</span>
+            </div>
+            ${hist(d.wd, dias, 'mensajes')}
+          </div>
+
+          <div class="chart-box reveal">
+            <div class="chart-header">
+              <b>🗓️ Evolución mensual</b>
+              <span class="chart-badge">Mes top: ${pk(d.mo, mes)}</span>
+            </div>
+            ${hist(d.mo, mesShort, 'mensajes')}
+          </div>
+        `) +
+
+        // 10. Momentos históricos
+        sec('sec-moments', 'p', 'Momentos históricos',
+          quote('🌅 Primer mensaje', d.first) +
+          quote('🌙 Último mensaje', d.last) +
+          rows([
+            ['🏆 Día récord (' + d.rec[0] + ')', n(d.rec[1]) + ' mensajes'],
+            [`🤫 Silencio más largo<br><small>${d.sil[1]} → ${d.sil[2]}</small>`, d.sil[0] + ' días'],
+            [`🗣️ Monólogo de ${userSpan(d.mono[1])}<br><small>${d.mono[2]}</small>`, d.mono[0] + ' seguidos', d.mono[1]]
+          ]) +
+          `<br><details data-user="${$(d.long[1])}">
+            <summary><b>📜 Mensaje más largo: ${who(d.long[1])} (${n(d.long[2])} letras)</b></summary>
+            <q>${$(d.long[3])}${d.long[2] > 600 ? '…' : ''}</q>
+          </details>`
+        ) +
+
+        // 11. Parejitas y menciones
+        sec('sec-duos', 'n', 'Parejitas y menciones', `
+          <p style="margin-bottom:10px; opacity:.88; font-weight:600;">⚡ Quién responde a quién en menos de 5 minutos</p>
+          ${rows(d.duo.map(x => {
+            const parts = x[0].split(' → ');
+            return [`<b>${$(x[0])}</b>`, n(x[1]), parts.join('|')];
+          }))}
+          <br>
+          <p style="margin-bottom:10px; opacity:.88; font-weight:600;">🏷️ Los más etiquetados</p>
+          ${rows(d.men.map(x => [`<b>@${userSpan(x[0])}</b>`, n(x[1]), x[0]]))}
+        `) +
+
+        // 12. Tabla completa ordenable
+        sec('sec-table', 'n', 'Los números de cada uno', `<div id="stats-table-container">${renderTableHTML(d)}</div>`) +
+
+        // 13. Origen del grupo
+        sec('sec-origin', 'y', 'Donde empezó todo', `
+          <div data-user="${$(D.first[1])}">
+            <q>${$(D.first[2])}</q>
+            <p style="font-size:1.1rem;">Enviado por <b>${userSpan(D.first[1])}</b> el <b>${D.first[0]}</b></p>
+          </div>
+        `);
+
+      initObservers();
+      initTiltCards();
+      buildQuickDots();
+      applyUserHighlight();
+    }
+
+    // Tooltips flotantes para las gráficas
+    function showChartTip(e, el) {
+      const tip = document.getElementById('chart-tooltip');
+      tip.textContent = el.getAttribute('data-tip');
+      tip.classList.add('visible');
+      moveChartTip(e);
+    }
+
+    function moveChartTip(e) {
+      const tip = document.getElementById('chart-tooltip');
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      tip.style.left = clientX + 'px';
+      tip.style.top = clientY + 'px';
+    }
+
+    function hideChartTip() {
+      document.getElementById('chart-tooltip').classList.remove('visible');
+    }
+
+    // Efecto inclinación 3D (Tilt) y reflejo de luz al pasar el ratón por las tarjetas
+    function initTiltCards() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -9;
+          const rotateY = ((x - centerX) / centerX) * 9;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+          card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px) scale(1.03)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    // Animación de contadores numéricos
+    function animateCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = 'true';
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1100;
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 4);
+        el.textContent = n(Math.round(target * eased));
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = n(target);
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    // IntersectionObserver para Scroll Reveal, barras y contadores
+    function initObservers() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+
+            entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+              bar.style.width = bar.dataset.targetW;
+            });
+
+            entry.target.querySelectorAll('.h-bar').forEach(hbar => {
+              hbar.style.height = hbar.dataset.targetH;
+            });
+
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    // Puntos de navegación rápida lateral con etiqueta flotante
+    function buildQuickDots() {
+      const dotsContainer = document.getElementById('quick-dots');
+      const sections = [...document.querySelectorAll('main section')];
+      dotsContainer.innerHTML = sections.map(s => `
+        <div class="q-dot" data-label="${s.dataset.secTitle}" onclick="document.getElementById('${s.id}').scrollIntoView({behavior:'smooth'})"></div>
+      `).join('');
+    }
+
+    // Barra de progreso de lectura y actualización de punto activo
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('progress-bar').style.width = pct + '%';
+
+      const sections = [...document.querySelectorAll('main section')];
+      const dots = [...document.querySelectorAll('.q-dot')];
+      let activeIdx = 0;
+      sections.forEach((sec, idx) => {
+        if (scrollTop >= sec.offsetTop - 220) activeIdx = idx;
+      });
+      dots.forEach((d, idx) => d.classList.toggle('active', idx === activeIdx));
+    }, { passive: true });
+
+    window.addEventListener('resize', updateNavPill);
+
+    // ==========================================
+    // SISTEMA DE CONFETI INTERACTIVO (CANVAS)
+    // ==========================================
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti(count = 70) {
+      const colors = ['#ffe600', '#ff4f9a', '#43f0bd', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 120,
+          w: 8 + Math.random() * 8,
+          h: 6 + Math.random() * 6,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 6,
+          vy: 3 + Math.random() * 5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.2
+        });
+      }
+      if (!confettiAnimId) renderConfetti();
+    }
+
+    function renderConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      particles = particles.filter(p => p.y < confettiCanvas.height + 30);
+      if (particles.length > 0) {
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // ==========================================
+    // MODO STORIES INTERACTIVO (CON PAUSA)
+    // ==========================================
+    let storySlides = [];
+    let currentSlide = 0;
+    let storyTimer = null;
+    let storyProgress = 0;
+    let storyPaused = false;
+
+    function buildStoriesForYear(y) {
+      const d = D.Y[y];
+      const top1 = d.rank[0];
+      const top2 = d.rank[1];
+      const top3 = d.rank[2];
+      const topWord = d.words[0] ? d.words[0][0] : '—';
+      const topEmoji = d.emo[0] ? d.emo[0][0] : '🔥';
+
+      return [
+        {
+          theme: 'y',
+          tag: `DEFINITIVOS · ${y}`,
+          html: `
+            <p style="font-weight:800; font-size:1.1rem; margin-bottom:10px;">En ${y === 'Todo' ? 'toda vuestra historia' : y} habéis enviado...</p>
+            <div class="big" style="font-size:3.6rem; margin:10px 0;">${n(d.total)}</div>
+            <p style="font-weight:800; font-size:1.2rem;">mensajes en ${n(d.dias)} días 🔥</p>
+            <p style="margin-top:16px; opacity:.85;">Una media de <b>${d.mediaA}</b> mensajes cada día que habláis.</p>
+          `
+        },
+        {
+          theme: 'p',
+          tag: 'PODIO DE LA CHAPA',
+          html: `
+            <p style="font-weight:800; font-size:1.1rem; margin-bottom:18px;">Los reyes del teclado 👑</p>
+            <div style="width:100%; text-align:left; display:flex; flex-direction:column; gap:12px;">
+              <div style="background:var(--y); color:var(--n); padding:14px; border-radius:16px; border:3px solid var(--n); box-shadow:4px 4px 0 #000;">
+                <b>🥇 ${$(top1[0])}</b><br><small>${n(top1[1])} mensajes (${(100*top1[1]/d.total).toFixed(1)}%)</small>
+              </div>
+              <div style="background:#fff; color:var(--n); padding:12px; border-radius:16px; border:3px solid var(--n);">
+                <b>🥈 ${$(top2[0])}</b> · ${n(top2[1])} msgs
+              </div>
+              <div style="background:#fff; color:var(--n); padding:12px; border-radius:16px; border:3px solid var(--n);">
+                <b>🥉 ${$(top3[0])}</b> · ${n(top3[1])} msgs
+              </div>
+            </div>
+          `
+        },
+        {
+          theme: 'm',
+          tag: 'VOCABULARIO & EMOJI',
+          html: `
+            <p style="font-weight:800; font-size:1rem;">Vuestra palabra más repetida fue:</p>
+            <div class="big" style="font-size:3.2rem; margin:10px 0 22px;">“${$(topWord)}”</div>
+            <p style="font-weight:800; font-size:1rem;">Y el emoji que definió el chat:</p>
+            <div style="font-size:4.5rem; margin-top:8px;">${topEmoji}</div>
+          `
+        },
+        {
+          theme: 'n',
+          tag: 'RÉCORD HISTÓRICO',
+          html: `
+            <p style="font-weight:800; color:var(--m); font-size:1.1rem;">El día más loco fue el</p>
+            <div class="big" style="font-size:2.6rem; color:var(--y); margin:12px 0;">${d.rec[0]}</div>
+            <p style="font-size:1.3rem; font-weight:800;">¡Con ${n(d.rec[1])} mensajes en 24h! 🤯</p>
+            <p style="margin-top:18px; opacity:.85;">Racha máxima: <b>${d.racha} días seguidos</b> sin fallar.</p>
+          `
+        }
+      ];
+    }
+
+    function openStories() {
+      storySlides = buildStoriesForYear(currentYear);
+      currentSlide = 0;
+      storyPaused = false;
+      document.getElementById('stories-modal').classList.add('open');
+      renderStorySlide();
+      launchConfetti(50);
+    }
+
+    function closeStories() {
+      document.getElementById('stories-modal').classList.remove('open');
+      clearInterval(storyTimer);
+    }
+
+    function renderStorySlide() {
+      clearInterval(storyTimer);
+      storyProgress = 0;
+      const slide = storySlides[currentSlide];
+      const card = document.getElementById('story-card');
+      card.className = `story-card ${slide.theme}`;
+
+      document.getElementById('story-bars').innerHTML = storySlides.map((_, idx) => `
+        <div class="story-bar-seg ${idx < currentSlide ? 'done' : ''}">
+          <span id="s-prog-${idx}" style="width:${idx < currentSlide ? '100%' : '0%'}"></span>
+        </div>
+      `).join('');
+
+      document.getElementById('story-tag').textContent = slide.tag;
+      const body = document.getElementById('story-body');
+      body.style.animation = 'none';
+      body.offsetHeight;
+      body.style.animation = '';
+      body.innerHTML = slide.html;
+
+      storyTimer = setInterval(() => {
+        if (storyPaused) return;
+        storyProgress += 2;
+        const bar = document.getElementById(`s-prog-${currentSlide}`);
+        if (bar) bar.style.width = storyProgress + '%';
+        if (storyProgress >= 100) {
+          nextStory();
+        }
+      }, 90);
+    }
+
+    function nextStory() {
+      if (currentSlide < storySlides.length - 1) {
+        currentSlide++;
+        renderStorySlide();
+      } else {
+        closeStories();
+      }
+    }
+
+    function prevStory() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        renderStorySlide();
+      } else {
+        renderStorySlide();
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('stories-modal').classList.contains('open')) return;
+      if (e.key === 'Escape') closeStories();
+      if (e.key === 'ArrowRight') nextStory();
+      if (e.key === 'ArrowLeft') prevStory();
+      if (e.key === ' ') {
+        e.preventDefault();
+        storyPaused = !storyPaused;
+        showToast(storyPaused ? '⏸️ Story pausada' : '▶️ Reproduciendo');
+      }
+    });
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      show(currentYear);
+      setTimeout(() => launchConfetti(60), 400);
+    });
+  </script>
+</body>
+</html>
